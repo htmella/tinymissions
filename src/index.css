@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lexend:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+  }
+
+  * {
+    scrollbar-color: #f28ba8 #fff6f2;
+    scrollbar-width: thin;
+  }
+
+  ::selection {
+    background: #f7d7e1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white/80 shadow-soft ring-1 ring-rose/10;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition;
+  }
+
+  .btn-primary {
+    @apply bg-rose text-white shadow-mini hover:bg-[#ee7f9f] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-blush text-ink hover:bg-[#f1c8d4] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-ink/70 hover:text-ink hover:bg-blush/60;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-clay/40 bg-white/90 px-4 py-2 text-sm focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/30;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wide text-ink/60;
+  }
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 30;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    opacity: 0;
+    animation-name: confetti-fall;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+  }
+
+  .confetti-flower {
+    background:
+      radial-gradient(circle at 50% 0%, var(--petal) 40%, transparent 41%),
+      radial-gradient(circle at 100% 50%, var(--petal) 40%, transparent 41%),
+      radial-gradient(circle at 50% 100%, var(--petal) 40%, transparent 41%),
+      radial-gradient(circle at 0% 50%, var(--petal) 40%, transparent 41%),
+      radial-gradient(circle at 50% 50%, var(--center) 38%, transparent 39%);
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 6px rgba(46, 42, 43, 0.12));
+  }
+
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
