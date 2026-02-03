@@ -1001,6 +1001,23 @@ export default function App() {
 
           <div className="space-y-6">
             <div className="card p-6">
+              <h3 className="font-display text-xl">Import tasks</h3>
+              <p className="mt-2 text-sm text-ink/60">
+                Import a Notion CSV or any simple task list. We look for columns like
+                Name, Category, Minutes.
+              </p>
+              <input
+                type="file"
+                accept=".csv"
+                onChange={handleImportFile}
+                className="mt-4 block w-full text-sm text-ink/70 file:mr-4 file:rounded-full file:border-0 file:bg-blush file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink file:shadow-mini file:transition hover:file:bg-[#f1c8d4]"
+              />
+              {importStatus ? (
+                <p className="mt-3 text-sm text-ink/60">{importStatus}</p>
+              ) : null}
+            </div>
+
+            <div className="card p-6">
               <h3 className="font-display text-xl">{editingId ? 'Edit task' : 'Add a task'}</h3>
               <form className="mt-4 space-y-3" onSubmit={handleAddTask}>
                 <div>
@@ -1083,23 +1100,6 @@ export default function App() {
                   Add list
                 </button>
               </div>
-            </div>
-
-            <div className="card p-6">
-              <h3 className="font-display text-xl">Import tasks</h3>
-              <p className="mt-2 text-sm text-ink/60">
-                Import a Notion CSV or any simple task list. We look for columns like
-                Name, Category, Minutes.
-              </p>
-              <input
-                type="file"
-                accept=".csv"
-                onChange={handleImportFile}
-                className="mt-4 block text-sm text-ink/70"
-              />
-              {importStatus ? (
-                <p className="mt-3 text-sm text-ink/60">{importStatus}</p>
-              ) : null}
             </div>
           </div>
         </section>
